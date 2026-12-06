@@ -1,0 +1,136 @@
+
+/* General styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F8EFE5;
+    color: #49372D;
+}
+
+/* Header */
+
+header {
+    background-color: #A65D42;
+    color: white;
+    padding: 18px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    font-size: 24px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Registration container */
+
+.registration-container {
+    background-color: #FFF9F2;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.registration-container h1 {
+    text-align: center;
+    color: #925037;
+    margin-bottom: 10px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #806B5D;
+}
+
+/* Form layout */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    border: 1px solid #D9B99B;
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: white;
+}
+
+/* Submit button */
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background-color: #A65D42;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #925037;
+}
+
+/* Login link */
+
+.login-text {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.login-text a {
+    color: #A65D42;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: #806B5D;
+}
+
+/* Mobile screen layout */
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .registration-container {
+        margin: 15px;
+        padding: 20px;
+    }
+}
