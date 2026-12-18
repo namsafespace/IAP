@@ -63,7 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <main class="registration-container">
 
-        <h1>Patient Login</h1>
+        <h1>Login</h1>
         <?php if (!empty($error)): ?>
     <p style="color: red;">
         <?php echo htmlspecialchars($error); ?>
