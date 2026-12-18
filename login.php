@@ -1,53 +1,42 @@
-
 <?php
 
-session_start();
-
-require_once "includes/db.php";
+require_once "includes/auth.php";   // starts the session, connects to the DB, provides rows()
 
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    // Collect login information
     $email = trim($_POST["email"]);
     $password = $_POST["password"];
 
-    // Find patient using their email
-    $stmt = $conn->prepare(
-        "SELECT patient_id, full_name, password_hash
-         FROM patients
-         WHERE email = ?"
-    );
+    // 1. Is this a staff member?
+    $staff = rows($conn,
+        "SELECT staff_id, full_name, role, password_hash FROM staff WHERE email = ?",
+        "s", $email);
 
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-
-    $result = $stmt->get_result();
-
-    if ($result->num_rows == 1) {
-
-        $patient = $result->fetch_assoc();
-
-        // Verify the entered password
-        if (password_verify($password, $patient["password_hash"])) {
-
-            // Store patient information in session
-            $_SESSION["patient_id"] = $patient["patient_id"];
-            $_SESSION["patient_name"] = $patient["full_name"];
-
-            header("Location: dashboard.php");
-            exit();
-
-        } else {
-            $error = "Incorrect email or password.";
-        }
-
-    } else {
-        $error = "Incorrect email or password.";
+    if ($staff && password_verify($password, $staff[0]["password_hash"])) {
+        session_regenerate_id(true);
+        $_SESSION["staff_id"]   = $staff[0]["staff_id"];
+        $_SESSION["staff_name"] = $staff[0]["full_name"];
+        $_SESSION["staff_role"] = $staff[0]["role"];
+        header("Location: staff_dashboard.php");
+        exit();
     }
 
-    $stmt->close();
+    // 2. Otherwise, is this a patient?
+    $patient = rows($conn,
+        "SELECT patient_id, full_name, password_hash FROM patients WHERE email = ?",
+        "s", $email);
+
+    if ($patient && password_verify($password, $patient[0]["password_hash"])) {
+        session_regenerate_id(true);
+        $_SESSION["patient_id"]   = $patient[0]["patient_id"];
+        $_SESSION["patient_name"] = $patient[0]["full_name"];
+        header("Location: dashboard.php");
+        exit();
+    }
+
+    $error = "Incorrect email or password.";
 }
 
 ?>
