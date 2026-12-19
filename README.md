@@ -20,4 +20,3 @@ A web-based patient registration and login system.
 ## How to Run
 1. Start Apache and MySQL.
 2. Configure the database connection.
-3. Open https://namvula.great-site.net/
